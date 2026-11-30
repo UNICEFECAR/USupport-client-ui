@@ -22,6 +22,7 @@ import {
   mascotHappyPurpleFullLight,
 } from "@USupport-components-library/assets";
 import { ThemeContext } from "@USupport-components-library/utils";
+import { HeadingWithTutorial } from "../Page/HeadingWithTutorial";
 
 import { HowItWorksMoodTrack } from "#modals";
 import { RootContext } from "#routes";
@@ -238,7 +239,10 @@ export const MoodTracker = ({
   const renderEmojiBox = () => {
     return (
       <div className="mood-tracker__rating-container">
-        <div className="mood-tracker__rating-box__rating">
+        <div
+          className="mood-tracker__rating-box__rating"
+          data-intro-guide="mood"
+        >
           {renderEmoticons()}
           {renderAdditionalButton()}
         </div>
@@ -296,24 +300,21 @@ export const MoodTracker = ({
                   </>
                 )}
               </h1>
-              <div className="mood-tracker__subheading-container">
-                {width < 1366 ? (
-                  <h2 className="mood-tracker__subheading-container__subheading">
-                    {t("heading")}
-                  </h2>
-                ) : (
-                  <h3 className="mood-tracker__subheading-container__subheading">
-                    {t("heading")}
-                  </h3>
-                )}
-              </div>
-              <TutorialVideo
-                isEnabled={isUserGuidesActive}
-                queryClient={queryClient}
-                i18n={i18n}
-                tutorialKey="mood-tracker"
-                language={i18n.language}
-              />
+              <HeadingWithTutorial
+                as={width < 1366 ? "h2" : "h3"}
+                heading={t("heading")}
+                className="mood-tracker__subheading-container"
+                headingClassName="mood-tracker__subheading-container__subheading"
+                headingProps={{ "data-intro-guide": "mood" }}
+              >
+                <TutorialVideo
+                  isEnabled={isUserGuidesActive}
+                  queryClient={queryClient}
+                  i18n={i18n}
+                  tutorialKey="mood-tracker"
+                  language={i18n.language}
+                />
+              </HeadingWithTutorial>
             </div>
             {width <= 768 ? renderButton() : null}
           </div>

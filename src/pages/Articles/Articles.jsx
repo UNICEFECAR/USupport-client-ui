@@ -33,7 +33,11 @@ export const Articles = () => {
     location.state && location.state.sort ? location.state.sort : null;
 
   return (
-    <Page classes="page__articles" showGoBackArrow={false}>
+    <Page
+      classes="page__articles"
+      showGoBackArrow={false}
+      tutorialKey="information-portal"
+    >
       <InformationPortalHero
         showSearch={true}
         searchValue={searchValue}

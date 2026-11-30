@@ -46,7 +46,11 @@ export const Podcasts = () => {
   }
 
   return (
-    <Page classes="page__podcasts" showGoBackArrow={false}>
+    <Page
+      classes="page__podcasts"
+      showGoBackArrow={false}
+      tutorialKey="information-portal"
+    >
       <InformationPortalHero
         showSearch={true}
         searchValue={searchValue}

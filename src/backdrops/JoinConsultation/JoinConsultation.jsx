@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from "react";
-import { useQueryClient } from "@tanstack/react-query";
+import React, { useContext, useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
 import { toast } from "react-toastify";
 
@@ -8,17 +8,19 @@ import {
   useAddCountryEvent,
   useError,
   useMediaPreview,
-  useGetIsUserGuidesActive,
 } from "#hooks";
 
+import { TutorialSticky } from "../../blocks/Page/TutorialSticky";
+
 import {
-  TutorialVideo,
   Backdrop,
   ButtonSelector,
   Icon,
   Loading,
 } from "@USupport-components-library/src";
 import { messageSvc, providerSvc } from "@USupport-components-library/services";
+import { ThemeContext } from "@USupport-components-library/utils";
+import { HeadingWithTutorial } from "../../blocks/Page/HeadingWithTutorial";
 
 import "./join-consultation.scss";
 
@@ -147,9 +149,8 @@ const MediaPreviewPanel = ({ t, preview, onRetry }) => {
  */
 export const JoinConsultation = ({ isOpen, onClose, consultation }) => {
   const navigate = useNavigate();
-  const queryClient = useQueryClient();
-  const isUserGuidesActive = useGetIsUserGuidesActive();
-  const { t, i18n } = useTranslation("backdrops", {
+  const { theme } = useContext(ThemeContext);
+  const { t } = useTranslation("backdrops", {
     keyPrefix: "join-consultation",
   });
 
@@ -254,6 +255,7 @@ export const JoinConsultation = ({ isOpen, onClose, consultation }) => {
   };
 
   return (
+    <>
     <Backdrop
       classes={[
         "join-consultation",
@@ -264,7 +266,19 @@ export const JoinConsultation = ({ isOpen, onClose, consultation }) => {
       title={isPreviewStep ? "JoinConsultationPreview" : "JoinConsultation"}
       isOpen={isOpen}
       onClose={handleClose}
-      heading={isPreviewStep ? t("preview_heading") : t("heading")}
+      headingComponent={
+        <HeadingWithTutorial
+          as="h4"
+          heading={isPreviewStep ? t("preview_heading") : t("heading")}
+          className="join-consultation__heading"
+          headingClassName={[
+            "backdrop__header__text",
+            theme === "dark" && "backdrop__header__text--dark",
+          ]
+            .filter(Boolean)
+            .join(" ")}
+        />
+      }
       text={isPreviewStep ? t("preview_subheading") : t("subheading")}
       hasGoBackArrow={isPreviewStep}
       handleGoBack={handleGoBack}
@@ -275,15 +289,6 @@ export const JoinConsultation = ({ isOpen, onClose, consultation }) => {
       }
       isCtaLoading={isPreviewStep ? isJoining : undefined}
     >
-      {isOpen && (
-        <TutorialVideo
-          isEnabled={isUserGuidesActive}
-          queryClient={queryClient}
-          i18n={i18n}
-          tutorialKey="join-a-session"
-          language={i18n.language}
-        />
-      )}
       {isPreviewStep ? (
         <MediaPreviewPanel
           t={t}
@@ -307,5 +312,11 @@ export const JoinConsultation = ({ isOpen, onClose, consultation }) => {
         </>
       )}
     </Backdrop>
+    {isOpen &&
+      createPortal(
+        <TutorialSticky tutorialKey="join-a-session" elevated />,
+        document.body,
+      )}
+    </>
   );
 };

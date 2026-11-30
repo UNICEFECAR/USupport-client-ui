@@ -1,12 +1,12 @@
 import React, { useState, useEffect, useContext, useMemo } from "react";
 import PropTypes from "prop-types";
-import { useQueryClient, useQuery } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
+import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
 
 import { RootContext } from "#routes";
 
 import {
-  TutorialVideo,
   Backdrop,
   Header,
   Loading,
@@ -15,9 +15,12 @@ import { providerSvc } from "@USupport-components-library/services";
 import {
   getTimestampFromUTC,
   getTimeRangeAsString,
+  ThemeContext,
 } from "@USupport-components-library/utils";
+import { HeadingWithTutorial } from "../../blocks/Page/HeadingWithTutorial";
+import { TutorialSticky } from "../../blocks/Page/TutorialSticky";
 
-import { useGetProviderDataById, useGetIsUserGuidesActive } from "#hooks";
+import { useGetProviderDataById } from "#hooks";
 
 import "./select-consultation.scss";
 
@@ -40,12 +43,11 @@ export const SelectConsultation = ({
   campaignId: campaingIdFromProps,
   couponCode,
 }) => {
-  const queryClient = useQueryClient();
-  const isUserGuidesActive = useGetIsUserGuidesActive();
-  const { t, i18n } = useTranslation("backdrops", {
+  const { t } = useTranslation("backdrops", {
     keyPrefix: "select-consultation",
   });
   const { activeCoupon } = useContext(RootContext);
+  const { theme } = useContext(ThemeContext);
   const [startDate, setStartDate] = useState(null);
   const [currentDay, setCurrentDay] = useState(new Date().getTime());
 
@@ -219,6 +221,7 @@ export const SelectConsultation = ({
   };
 
   return (
+    <>
     <Backdrop
       classes="select-consultation"
       title="SelectConsultation"
@@ -226,7 +229,19 @@ export const SelectConsultation = ({
       onClose={onClose}
       // heading={edit === true ? t("heading_edit") : t("heading_new")}
       // text={edit === true ? t("subheading_edit") : t("subheading_new")}
-      heading={edit === true ? t("subheading_edit") : t("subheading_new")}
+      headingComponent={
+        <HeadingWithTutorial
+          as="h4"
+          heading={edit === true ? t("subheading_edit") : t("subheading_new")}
+          className="select-consultation__heading"
+          headingClassName={[
+            "backdrop__header__text",
+            theme === "dark" && "backdrop__header__text--dark",
+          ]
+            .filter(Boolean)
+            .join(" ")}
+        />
+      }
       ctaLabel={t("cta_button_label")}
       ctaHandleClick={handleSave}
       isCtaDisabled={isCtaDisabled ? true : !selectedSlot ? true : false}
@@ -234,15 +249,6 @@ export const SelectConsultation = ({
       isCtaLoading={isMutating}
       errorMessage={errorMessage}
     >
-      {isOpen && (
-        <TutorialVideo
-          isEnabled={isUserGuidesActive}
-          queryClient={queryClient}
-          i18n={i18n}
-          tutorialKey="book-a-time"
-          language={i18n.language}
-        />
-      )}
       {SHOW_COUPON && (activeCoupon || couponCode) && (
         <div className="select-consultation__coupon-container">
           <p>
@@ -276,6 +282,12 @@ export const SelectConsultation = ({
         </div>
       )}
     </Backdrop>
+    {isOpen &&
+      createPortal(
+        <TutorialSticky tutorialKey="book-a-time" elevated />,
+        document.body,
+      )}
+    </>
   );
 };
 

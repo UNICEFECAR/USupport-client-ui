@@ -25,9 +25,6 @@
 
       & h4 {
         font-weight: $font_medium;
-        @media screen and (min-width: $screen_md) {
-          margin-bottom: $spacing_2_4;
-        }
       }
 
       & .text {
@@ -60,6 +57,14 @@
       margin-top: $spacing_2_4;
       width: 100%;
       max-width: 46rem;
+    }
+  }
+
+  &__heading-row {
+    width: 100%;
+
+    @media screen and (min-width: $screen_md) {
+      margin-bottom: $spacing_2_4;
     }
   }
 

@@ -1,24 +1,67 @@
 {
   "blocks": {
+    "dashboard-intro-guide": {
+      "intro_without_video": "Zobacz, co możesz zrobić w panelu głównym.",
+      "welcome": "Witaj w uSupport",
+      "start": "Rozpocznij samouczek",
+      "back": "Wstecz",
+      "next": "Dalej",
+      "progress": "Krok {{current}} z {{total}}",
+      "mood": {
+        "title": "Sprawdź, jak się czujesz",
+        "text": "Wybierz buźkę, która najlepiej oddaje Twój nastrój. W Historii sprawdzisz, jak zmienia się on z czasem."
+      },
+      "consultation": {
+        "title": "Porozmawiaj ze specjalistą",
+        "text": "Wybierz „Zaplanuj konsultację”, aby znaleźć specjalistę i wybrać termin."
+      },
+      "resources": {
+        "title": "Zajrzyj do sekcji Wiedza",
+        "text": "Znajdziesz tam artykuły i inne materiały do samodzielnej pracy."
+      },
+      "my_qa": {
+        "title": "Zadaj pytanie anonimowo",
+        "text": "Otwórz „Zapytaj psychologa”, aby anonimowo zadać pytanie i zobaczyć odpowiedzi."
+      },
+      "sos": {
+        "title": "Pomoc, gdy jej potrzebujesz",
+        "text": "W Centrum SOS znajdziesz kontakty i informacje dotyczące pilnego wsparcia."
+      },
+      "profile": {
+        "title": "Twój profil i ustawienia",
+        "text": "Otwórz menu profilu, aby przejść do ustawień lub zmienić język."
+      },
+      "watch_step_video": "Obejrzyj wskazówkę",
+      "finish_tour": "Zakończ samouczek",
+      "finished": "Wszystko gotowe!",
+      "finished_text": "Szukaj na stronach przycisków ze znakiem zapytania, aby obejrzeć krótkie poradniki wideo.",
+      "start_using": "Zacznij korzystać z uSupport",
+      "watch_welcome_video": "Obejrzyj film powitalny"
+    },
     "tutorial-video": {
-      "information-portal": "Jak korzystać z portalu informacyjnego",
-      "ask-anonymously": "Jak zadać pytanie anonimowo",
-      "label": "Jak to działa",
+      "getting-started-tour": "Zobacz, jak się tu odnaleźć",
+      "wellbeing": "Twój dobrostan",
+      "cover": "Małe kroki. Lepsze dni.",
+      "done": "Gotowe",
+      "play": "Odtwórz samouczek",
+      "information-portal": "Zobacz, jak znaleźć coś dla siebie",
+      "ask-anonymously": "Zobacz, jak zapytać i zostać anonimowo",
+      "label": "Zobacz, jak to działa",
       "close": "Zamknij",
-      "mood-tracker": "Jak śledzić swój nastrój",
-      "mood-history": "Jak przeglądać historię nastroju",
-      "find-a-specialist": "Jak znaleźć specjalistę",
-      "book-a-time": "Jak zarezerwować termin",
-      "change-or-cancel": "Jak zmienić lub odwołać konsultację",
-      "past-sessions": "Jak zobaczyć wcześniejsze konsultacje",
-      "join-a-session": "Jak dołączyć do konsultacji",
-      "during-the-call": "Jak korzystać z przycisków sterowania rozmową",
-      "leave-and-rate": "Jak ocenić konsultację",
-      "edit-your-profile": "Jak edytować swój profil",
-      "notifications": "Jak skonfigurować powiadomienia",
-      "display-and-language": "Jak zmienić wyświetlanie i język",
-      "sos-center": "Jak uzyskać pilną pomoc",
-      "contact-us": "Jak zgłosić problem"
+      "mood-tracker": "Zobacz, jak sprawdzić swój nastrój",
+      "mood-history": "Zobacz, jak wrócić do historii nastroju",
+      "find-a-specialist": "Zobacz, jak znaleźć kogoś, kto cię zrozumie",
+      "book-a-time": "Zobacz, jak wybrać dogodny czas",
+      "change-or-cancel": "Zobacz, jak zmienić lub odwołać",
+      "past-sessions": "Zobacz, jak wrócić do swoich spotkań",
+      "join-a-session": "Zobacz, jak dołączyć do spotkania",
+      "during-the-call": "Zobacz, jak korzystać z rozmowy",
+      "leave-and-rate": "Zobacz, jak opowiedzieć, jak się czułeś",
+      "edit-your-profile": "Zobacz, jak zrobić to naprawdę swoim",
+      "notifications": "Zobacz, jak słyszeć od nas po swojemu",
+      "display-and-language": "Zobacz, jak ustawić wygląd i język",
+      "sos-center": "Zobacz, jak uzyskać pomoc tuż obok",
+      "contact-us": "Zobacz, jak powiedzieć nam, co się stało"
     },
     "app-update-modal": {
       "heading": "Dostępna jest nowa wersja",
@@ -27,6 +70,7 @@
       "later": "Później"
     },
     "page": {
+      "replay_intro_guide": "Przewodnik po platformie",
       "page_1": "Strona główna",
       "page_2": "Konsultacje",
       "page_3": "Wiedza",
@@ -873,6 +917,7 @@
       "reset_filters": "Resetuj filtry",
       "browse_all_questions": "Pokaż wszystkie pytania",
       "no_results_image_alt": "Ilustracja: brak pasujących pytań",
+      "heading": "Zapytaj psychologa",
       "go_back": "Wróć",
       "how_it_works": "Jak to działa"
     },

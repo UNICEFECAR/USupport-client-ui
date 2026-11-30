@@ -210,7 +210,12 @@ export const MyQA = () => {
   };
 
   return (
-    <Page classes="page__my-qa" showGoBackArrow={false} darkBackground={true}>
+    <Page
+      classes="page__my-qa"
+      showGoBackArrow={false}
+      darkBackground={true}
+      tutorialKey="ask-anonymously"
+    >
       <InformationPortalHero
         showSearch={true}
         searchValue={searchValue}

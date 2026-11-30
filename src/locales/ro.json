@@ -1,24 +1,67 @@
 {
   "blocks": {
+    "dashboard-intro-guide": {
+      "intro_without_video": "Descoperă pe scurt ce poți face din panoul principal.",
+      "welcome": "Bun venit la uSupport",
+      "start": "Începe turul",
+      "back": "Înapoi",
+      "next": "Înainte",
+      "progress": "Pasul {{current}} din {{total}}",
+      "mood": {
+        "title": "Notează cum te simți",
+        "text": "Alege expresia care descrie cum te simți. Deschide istoricul ca să vezi cum ți se schimbă starea de spirit în timp."
+      },
+      "consultation": {
+        "title": "Vorbește cu un specialist",
+        "text": "Alege „Programați o consultație” ca să găsești un specialist și să alegi un interval orar."
+      },
+      "resources": {
+        "title": "Explorează portalul de informații",
+        "text": "Aici găsești articole și alte resurse de autoajutorare."
+      },
+      "my_qa": {
+        "title": "Adresează o întrebare anonim",
+        "text": "Deschide „Întrebările mele” ca să pui o întrebare anonim și să vezi răspunsurile."
+      },
+      "sos": {
+        "title": "Ajutor când ai nevoie",
+        "text": "Deschide Centrul SOS pentru date de contact și resurse de asistență urgentă."
+      },
+      "profile": {
+        "title": "Profilul și setările tale",
+        "text": "Deschide meniul profilului pentru a accesa setările sau a schimba limba."
+      },
+      "watch_step_video": "Vezi sfatul video",
+      "finish_tour": "Încheie turul",
+      "finished": "Totul este gata!",
+      "finished_text": "Caută pe pagini butoanele cu semnul întrebării pentru a vedea ghiduri video scurte.",
+      "start_using": "Începe să folosești uSupport",
+      "watch_welcome_video": "Urmărește videoclipul de bun venit"
+    },
     "tutorial-video": {
-      "information-portal": "Cum să folosești portalul de informații",
-      "ask-anonymously": "Cum să pui o întrebare anonim",
-      "label": "Cum funcționează",
+      "getting-started-tour": "Vezi cum să te descurci pe aici",
+      "wellbeing": "Starea ta de bine",
+      "cover": "Pași mici. Zile mai bune.",
+      "done": "Gata",
+      "play": "Redă tutorialul",
+      "information-portal": "Vezi cum să găsești ceva pentru tine",
+      "ask-anonymously": "Vezi cum să întrebi și să rămâi anonim",
+      "label": "Vezi cum funcționează",
       "close": "Închide",
-      "mood-tracker": "Cum să îți urmărești starea de spirit",
-      "mood-history": "Cum să consulți istoricul stării de spirit",
-      "find-a-specialist": "Cum să găsești un specialist",
-      "book-a-time": "Cum să rezervi o oră",
-      "change-or-cancel": "Cum să modifici sau să anulezi o consultație",
-      "past-sessions": "Cum să vezi consultațiile anterioare",
-      "join-a-session": "Cum să te alături unei consultații",
-      "during-the-call": "Cum să folosești comenzile apelului",
-      "leave-and-rate": "Cum să evaluezi consultația",
-      "edit-your-profile": "Cum să îți editezi profilul",
-      "notifications": "Cum să configurezi notificările",
-      "display-and-language": "Cum să schimbi afișarea și limba",
-      "sos-center": "Cum să primești ajutor urgent",
-      "contact-us": "Cum să raportezi o problemă"
+      "mood-tracker": "Vezi cum să îți notezi starea",
+      "mood-history": "Vezi cum să te uiți înapoi la stările tale",
+      "find-a-specialist": "Vezi cum să găsești pe cineva care te înțelege",
+      "book-a-time": "Vezi cum să alegi o oră potrivită",
+      "change-or-cancel": "Vezi cum să schimbi sau să anulezi",
+      "past-sessions": "Vezi cum să te întorci la întâlnirile tale",
+      "join-a-session": "Vezi cum să te alături sesiunii",
+      "during-the-call": "Vezi cum să folosești apelul",
+      "leave-and-rate": "Vezi cum să ne spui cum te-ai simțit",
+      "edit-your-profile": "Vezi cum să îl faci al tău",
+      "notifications": "Vezi cum să auzi de la noi, în felul tău",
+      "display-and-language": "Vezi cum să schimbi aspectul și limba",
+      "sos-center": "Vezi cum să primești ajutor chiar aici",
+      "contact-us": "Vezi cum să ne spui ce s-a întâmplat"
     },
     "app-update-modal": {
       "heading": "Este disponibilă o versiune nouă",
@@ -27,6 +70,7 @@
       "later": "Mai târziu"
     },
     "page": {
+      "replay_intro_guide": "Ghidul platformei",
       "page_1": "Acasă",
       "page_2": "Consultații",
       "page_3": "Portal de informații",
@@ -868,6 +912,7 @@
       "no_results_image_alt": "Ilustrație: nu există întrebări potrivite",
       "language": "Limba",
       "date_answered": "la {{date}}",
+      "heading": "Întrebările mele",
       "go_back": "Go back",
       "how_it_works": "See how it works"
     },

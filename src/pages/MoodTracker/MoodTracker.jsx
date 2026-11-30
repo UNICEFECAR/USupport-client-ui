@@ -19,6 +19,7 @@ export const MoodTracker = () => {
       classes="page__mood-tracker"
       heading={t("heading")}
       subheading={t("subheading")}
+      tutorialKey="mood-history"
     >
       <MoodTrackerHistory />
     </Page>

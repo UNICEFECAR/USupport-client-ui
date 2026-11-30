@@ -37,6 +37,7 @@
     width: 100%;
 
     &__content {
+      min-width: 0;
       width: 100%;
     }
   }
@@ -86,25 +87,13 @@
   }
 
   &__subheading-container {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
     width: 100%;
-    text-align: left;
-    padding: $spacing_2_4 0 $spacing_1_2 0;
+    text-align: start;
+    padding: $spacing_2_4 0 $spacing_1_2;
 
     &__subheading {
-      width: 100%;
-      font-weight: 300;
-    }
-
-    & .button {
       margin: 0;
-
-      @media screen and (min-width: $screen_md) {
-        min-width: 20rem;
-      }
+      font-weight: 300;
     }
   }
 

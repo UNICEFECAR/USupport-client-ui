@@ -30,6 +30,7 @@ export * from "./CookiePolicy";
 export * from "./ActivityHistory";
 export * from "./MascotWelcomeHeader";
 export * from "./MoodTracker";
+export * from "./DashboardIntroGuide";
 export * from "./ConsultationsDashboard";
 export * from "./ActivityLogDashboard";
 export * from "./ArticlesDashboard";

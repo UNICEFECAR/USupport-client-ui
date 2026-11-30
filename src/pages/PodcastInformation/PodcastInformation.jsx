@@ -299,7 +299,11 @@ export const PodcastInformation = () => {
   };
 
   return (
-    <Page classes="page__podcast-information" darkBackground>
+    <Page
+      classes="page__podcast-information"
+      darkBackground
+      tutorialKey="information-portal"
+    >
       <Block classes="page__podcast-information__block">
         <div className="page__podcast-information__layout">
           <div className="page__podcast-information__main" ref={mainScrollRef}>

@@ -1,10 +1,10 @@
 import React, { useContext, useState, useMemo } from "react";
-import { useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
-import { useCustomNavigate as useNavigate, useGetIsUserGuidesActive } from "#hooks";
+import { useCustomNavigate as useNavigate } from "#hooks";
+
+import { TutorialSticky } from "../Page/TutorialSticky";
 
 import {
-  TutorialVideo,
   Block,
   Grid,
   GridItem,
@@ -16,6 +16,7 @@ import {
   Slider,
 } from "@USupport-components-library/src";
 import { ThemeContext } from "@USupport-components-library/utils";
+import { HeadingWithTutorial } from "../Page/HeadingWithTutorial";
 
 import {
   useCreateConsultationSecurityCheck,
@@ -33,9 +34,7 @@ import "./safety-feedback.scss";
  */
 export const SafetyFeedback = ({ consultationId, answers = {} }) => {
   const { theme } = useContext(ThemeContext);
-  const queryClient = useQueryClient();
-  const isUserGuidesActive = useGetIsUserGuidesActive();
-  const { t, i18n } = useTranslation("blocks", {
+  const { t } = useTranslation("blocks", {
     keyPrefix: "safety-feedback-block",
   });
   const navigate = useNavigate();
@@ -197,15 +196,13 @@ export const SafetyFeedback = ({ consultationId, answers = {} }) => {
         theme === "dark" && "safety-feedback--dark",
       ].join(" ")}
     >
+      <TutorialSticky tutorialKey="leave-and-rate" />
       <Grid classes="safety-feedback__grid">
         <GridItem md={8} lg={12} classes="safety-feedback__grid__headings-item">
-          <h4>{t("heading")}</h4>
-          <TutorialVideo
-            isEnabled={isUserGuidesActive}
-            queryClient={queryClient}
-            i18n={i18n}
-            tutorialKey="leave-and-rate"
-            language={i18n.language}
+          <HeadingWithTutorial
+            as="h4"
+            heading={t("heading")}
+            className="safety-feedback__heading-row"
           />
           <p className="text">{t("subheading")}</p>
         </GridItem>

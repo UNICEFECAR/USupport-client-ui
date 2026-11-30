@@ -43,7 +43,11 @@ export const Videos = () => {
   }
 
   return (
-    <Page classes="page__videos" showGoBackArrow={false}>
+    <Page
+      classes="page__videos"
+      showGoBackArrow={false}
+      tutorialKey="information-portal"
+    >
       <InformationPortalHero
         showSearch={true}
         searchValue={searchValue}

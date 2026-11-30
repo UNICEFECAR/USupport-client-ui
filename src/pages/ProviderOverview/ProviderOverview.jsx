@@ -154,6 +154,7 @@ export const ProviderOverview = () => {
       classes="page__provider-overview"
       heading={t("heading")}
       subheading={t("subheading")}
+      tutorialKey="find-a-specialist"
     >
       {providerId && (
         <ProviderOverviewBlock

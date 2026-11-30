@@ -13,7 +13,6 @@ import { useTranslation, Trans } from "react-i18next";
 import OutsideClickHandler from "react-outside-click-handler";
 
 import {
-  TutorialVideo,
   Navbar,
   CircleIconButton,
   Footer,
@@ -44,8 +43,10 @@ import {
   useError,
   useAddSosCenterClick,
   useAddCountryEvent,
+  useGetClientData,
 } from "#hooks";
 import { NotificationMenu } from "./NotificationMenu";
+import { TutorialSticky } from "./TutorialSticky";
 import { PolandPilotBanner } from "../PolandPilotBanner";
 
 import "./page.scss";
@@ -69,6 +70,7 @@ export const Page = ({
   heading,
   tutorialKey,
   tutorialKeys,
+  onTutorialClose,
   subheading,
   headingButton,
   showHeadingButtonInline = false,
@@ -89,7 +91,6 @@ export const Page = ({
   const isNavbarShown = showNavbar !== null ? showNavbar : isLoggedIn;
   const isFooterShown = showFooter !== null ? showFooter : isLoggedIn;
   const IS_RO = localStorage.getItem("country") === "RO";
-  const pageTutorialKeys = tutorialKeys || (tutorialKey ? [tutorialKey] : []);
 
   const {
     theme,
@@ -304,7 +305,14 @@ export const Page = ({
     <NotificationMenu closePanel={closePanel} />
   );
 
-  const clientData = queryClient.getQueryData(["client-data"]);
+  const [clientDataQuery] = useGetClientData(false);
+  const clientData = clientDataQuery.data;
+  const canReplayGuide =
+    isNavbarShown === true &&
+    isLoggedIn === true &&
+    isUserGuidesActive &&
+    !isTmpUser &&
+    clientData?.hasCompletedRegistration === true;
   const image = clientData?.image;
   const clientName = clientData
     ? clientData.name && clientData.surname
@@ -353,6 +361,16 @@ export const Page = ({
           url: "/mood-tracker",
           icon: "mood",
         },
+        ...(canReplayGuide
+          ? [
+              {
+                name: t("replay_intro_guide"),
+                url: "/dashboard",
+                icon: "info",
+                navigationState: { replayIntroGuide: true },
+              },
+            ]
+          : []),
       ],
     },
     {
@@ -419,6 +437,7 @@ export const Page = ({
       name: t("page_3"),
       url: "/information-portal?tab=articles",
       icon: "activities",
+      guideTarget: "resources",
     },
   ];
 
@@ -427,6 +446,7 @@ export const Page = ({
       name: t("page_4"),
       url: "/my-qa",
       icon: "document",
+      guideTarget: "my_qa",
       onClick: () =>
         addCountryEventMutation.mutate({ eventType: "web_my_qa_nav_click" }),
     });
@@ -476,6 +496,7 @@ export const Page = ({
       <Icon
         name={theme === "light" ? "dark-mode-switch" : "light-mode"}
         size="lg"
+        color={theme === "highContrast" ? "#ffff00" : "#ffffff"}
         classes={["page__theme-button"].join(" ")}
         onClick={toggleTheme}
       />
@@ -609,29 +630,19 @@ export const Page = ({
             <Block classes="page__header">
               <div className="page__header__text-container">
                 {showGoBackArrow && (
-                  <div className={goBackContent || (isUserGuidesActive && pageTutorialKeys.length) ? "page__go-back-row" : undefined}>
                   <div
-                    className="page__header__text-container__go-back"
-                    onClick={handleGoBackArrowClick}
+                    className={
+                      goBackContent ? "page__heading-row page__heading-row--go-back" : undefined
+                    }
                   >
-                    <Icon name="arrow-chevron-back" size="md" color="#20809E" />
-                    <p>{t("go_back")}</p>
-                  </div>
-                  {goBackContent}
-                  {!goBackContent && isUserGuidesActive && pageTutorialKeys.length > 0 && (
-                    <div className="page__tutorial-links">
-                      {pageTutorialKeys.map((key) => (
-                        <TutorialVideo
-                          isEnabled={isUserGuidesActive}
-                          queryClient={queryClient}
-                          i18n={i18n}
-                          key={key}
-                          tutorialKey={key}
-                          language={i18n.language}
-                        />
-                      ))}
+                    <div
+                      className="page__header__text-container__go-back"
+                      onClick={handleGoBackArrowClick}
+                    >
+                      <Icon name="arrow-chevron-back" size="md" color="#20809E" />
+                      <p>{t("go_back")}</p>
                     </div>
-                  )}
+                    {goBackContent}
                   </div>
                 )}
                 {heading && <h1 className="page__header-heading">{heading}</h1>}
@@ -735,10 +746,16 @@ export const Page = ({
 
         {children}
       </div>
+      <TutorialSticky
+        tutorialKey={tutorialKey}
+        tutorialKeys={tutorialKeys}
+        onClose={onTutorialClose}
+      />
       {themeButton()}
       {showEmergencyButton && (
         <>
           <CircleIconButton
+            data-intro-guide="sos"
             iconName="phone-emergency"
             classes={["page__emergency-button"].join(" ")}
             onClick={() => {
@@ -819,6 +836,7 @@ Page.propTypes = {
   heading: PropTypes.string,
   tutorialKey: PropTypes.string,
   tutorialKeys: PropTypes.arrayOf(PropTypes.string),
+  onTutorialClose: PropTypes.func,
   goBackContent: PropTypes.node,
 
   /**

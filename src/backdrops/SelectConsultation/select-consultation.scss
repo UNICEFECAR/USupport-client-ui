@@ -1,6 +1,11 @@
 @import "@USupport-components-library/styles";
 
 .select-consultation {
+  &__heading {
+    justify-content: center;
+    width: 100%;
+  }
+
   & .base-modal__body {
     overflow: hidden;
   }
