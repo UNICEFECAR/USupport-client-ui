@@ -1,7 +1,8 @@
 #!/bin/bash
+set -euo pipefail
 
 # Set environment variables
-ENV=$1
+ENV=${1:-}
 
 # Define S3 bucket names (adjust accordingly)
 BUCKET_PREFIX="usupport-ui"
@@ -34,6 +35,12 @@ if [ "$ENV" == "prod" ]; then
     npm run build --prod
 else
     npm run staging
+fi
+
+# Never sync an incomplete build, since --delete would wipe the live bucket
+if [ ! -f ./dist/index.html ]; then
+    echo "Build output is missing dist/index.html, aborting deployment"
+    exit 1
 fi
 
 # Sync to the appropriate S3 bucket
