@@ -1,6 +1,5 @@
-import { TutorialVideo } from "@USupport-components-library/src";
 import React, { useState } from "react";
-import { useQueryClient, useQueries } from "@tanstack/react-query";
+import { useQueries } from "@tanstack/react-query";
 import { useGetIsUserGuidesActive } from "#hooks";
 import { Page, NotificationPreferences, DownloadApp } from "#blocks";
 import { useTranslation } from "react-i18next";
@@ -19,7 +18,6 @@ const TUTORIAL_KEYS = ["notifications", "display-and-language"];
  * @returns {JSX.Element}
  */
 export const NotificationPreferencesPage = () => {
-  const queryClient = useQueryClient();
   const isUserGuidesActive = useGetIsUserGuidesActive();
   const { t, i18n } = useTranslation("pages", {
     keyPrefix: "notification-preferences-page",
@@ -49,19 +47,19 @@ export const NotificationPreferencesPage = () => {
 
   return (
     <Page
-      goBackContent={selectedKey && (
-        <TutorialVideo
-          isEnabled={isUserGuidesActive}
-          queryClient={queryClient}
-          i18n={i18n}
-          tutorialKey={selectedKey}
-          language={language}
-          onClose={() => setNextTutorial({
-            language,
-            key: availableKeys[(availableKeys.indexOf(selectedKey) + 1) % availableKeys.length],
-          })}
-        />
-      )}
+      tutorialKey={selectedKey}
+      onTutorialClose={
+        selectedKey
+          ? () =>
+              setNextTutorial({
+                language,
+                key: availableKeys[
+                  (availableKeys.indexOf(selectedKey) + 1) %
+                    availableKeys.length
+                ],
+              })
+          : undefined
+      }
       heading={t("heading")}
       subheading={t("subheading")}
       classes="page__notification-preferences"

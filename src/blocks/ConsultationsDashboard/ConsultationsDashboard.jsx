@@ -196,6 +196,7 @@ export const ConsultationsDashboard = ({
                 liquidGlass
               >
                 <NewButton
+                  data-intro-guide="consultation"
                   label={t("schedule_consultation_label")}
                   onClick={handleScheduleConsultation}
                   iconName="calendar"
@@ -203,6 +204,7 @@ export const ConsultationsDashboard = ({
                   isFullWidth
                 />
                 <NewButton
+                  data-intro-guide="resources-fallback"
                   label={t("explore_resources_label")}
                   onClick={() => navigate("/information-portal")}
                   size="lg"

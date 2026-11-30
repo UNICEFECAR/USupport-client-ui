@@ -157,6 +157,7 @@ export const Notifications = () => {
       classes="page__notifications"
       showGoBackArrow={false}
       heading={t("heading")}
+      tutorialKey="notifications"
       headingButton={headingButton}
       subheading={t("subheading")}
       showHeadingButtonInline={true}

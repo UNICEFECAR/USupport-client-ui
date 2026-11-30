@@ -1,29 +1,174 @@
 @import "@USupport-components-library/styles";
 
+.heading-with-tutorial {
+  display: flex;
+  align-items: center;
+  gap: $spacing_0_8;
+  max-width: 100%;
+  min-width: 0;
+
+  &__heading {
+    margin: 0;
+    flex-shrink: 0;
+  }
+
+  .tutorial-video__trigger {
+    align-self: center;
+    flex-shrink: 0;
+    max-width: none;
+
+    @media screen and (min-width: $screen-lg) {
+      margin-top: 2px;
+      margin-bottom: -2px;
+    }
+  }
+
+  .tutorial-video__trigger:hover,
+  .tutorial-video__trigger:focus-visible {
+    grid-template-columns: var(--tutorial-trigger-inner-size) max-content;
+  }
+}
+
+.backdrop__header:has(.heading-with-tutorial) {
+  align-items: center;
+}
+
+.page__tutorial-sticky {
+  // Sits above the dark-mode button, which is a 3.2rem icon plus 1rem padding.
+  --tutorial-fab-size: 5.2rem;
+
+  position: fixed;
+  z-index: $z_index_emergency_button;
+  bottom: calc(5vh + var(--tutorial-fab-size) + #{$spacing_1_6});
+  left: $spacing_1_6;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: $spacing_1_6;
+
+  @media screen and (min-width: $screen-md) {
+    left: $spacing_8_0;
+  }
+
+  &--front {
+    z-index: $z_index_backdrop + 1;
+  }
+
+  button.tutorial-video__trigger {
+    --tutorial-trigger-size: var(--tutorial-fab-size);
+    max-width: none;
+    background-color: #ffffff;
+    box-shadow: $shadow_2;
+    // Keep the label column at its content size. The open/close motion
+    // comes from max-width, which can ease. Switching the column to
+    // max-content on hover cannot.
+    grid-template-columns: var(--tutorial-trigger-inner-size) max-content;
+  }
+
+  .theme-highContrast & button.tutorial-video__trigger {
+    background-color: #23272a;
+    box-shadow: none;
+  }
+
+  .tutorial-video__label {
+    interpolate-size: allow-keywords;
+    max-width: 0;
+    transition: max-width 180ms ease;
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+
+  button.tutorial-video__trigger:hover .tutorial-video__label,
+  button.tutorial-video__trigger:focus-visible .tutorial-video__label {
+    max-width: max-content;
+  }
+
+  .tutorial-video__question {
+    font-size: 2.6rem;
+  }
+}
+
 .page {
-  &__go-back-row {
+  &__heading-row {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: $spacing_1_6;
-    margin-bottom: 1rem;
+    gap: $spacing_0_8;
+    width: 100%;
+    min-width: 0;
+
+    &--go-back {
+      margin-bottom: 1rem;
+    }
 
     .page__header__text-container__go-back {
       flex-shrink: 0;
       margin-bottom: 0;
     }
+
+    .page__header-heading {
+      min-width: 0;
+    }
+
+    &--title {
+      max-width: 75rem;
+
+      // Opening the label must not shrink or wrap the heading. A wrapped
+      // heading recenters the button, the pointer misses it, and the label
+      // opens and closes in a loop.
+      .page__header-heading {
+        flex-shrink: 0;
+        max-width: none;
+        white-space: nowrap;
+      }
+
+      .page__tutorial-links {
+        flex-shrink: 0;
+        flex-wrap: nowrap;
+        max-width: none;
+        align-self: center;
+        margin-inline-start: 0;
+      }
+
+      .tutorial-video__trigger,
+      .page__tutorial-links .tutorial-video__trigger {
+        max-width: none;
+      }
+
+      .tutorial-video__trigger:hover,
+      .tutorial-video__trigger:focus-visible {
+        grid-template-columns: var(--tutorial-trigger-inner-size) max-content;
+      }
+
+      @media screen and (min-width: $screen-lg) {
+        align-items: center;
+
+        .tutorial-video__trigger {
+          --tutorial-trigger-size: 3.8rem;
+          align-self: center;
+        }
+      }
+    }
   }
+
   &__tutorial-links {
     display: flex;
     align-items: center;
-    justify-content: flex-end;
+    flex: 0 1 auto;
     flex-wrap: wrap;
-    gap: 0.4rem $spacing_1_6;
+    gap: 0.4rem $spacing_0_8;
     min-width: 0;
+    max-width: 50%;
 
     .tutorial-video__trigger {
       min-width: 0;
       max-width: 100%;
+    }
+
+    .tutorial-video__label > span {
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     &:empty {
@@ -297,7 +442,7 @@
     z-index: $z_index_emergency_button;
     max-width: 10rem;
     cursor: pointer;
-    background-color: $color_primary_20809e;
+    background-color: rgba($color_purple_6a4ffb, 0.83);
     opacity: 0.83;
     padding: 1rem;
     border-radius: 5rem;
@@ -306,6 +451,11 @@
     &:hover,
     &:focus-visible {
       opacity: 1;
+    }
+
+    .theme-highContrast & {
+      background-color: #000000;
+      outline: 2px solid #ffff00;
     }
 
     @media screen and (min-width: $screen-md) {

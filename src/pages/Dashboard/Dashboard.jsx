@@ -3,6 +3,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { toast } from "react-toastify";
 import { useCustomNavigate as useNavigate, useIsLoggedIn } from "#hooks";
 import { useTranslation } from "react-i18next";
+import { useLocation } from "react-router-dom";
 
 import {
   Page,
@@ -11,6 +12,7 @@ import {
   ArticlesDashboard,
   BaselineAssessmentDashboard,
   DownloadApp,
+  DashboardIntroGuide,
 } from "#blocks";
 
 import {
@@ -30,11 +32,11 @@ import {
   useGetClientData,
   useAddCountryEvent,
   useInitialGuide,
+  useGetIsUserGuidesActive,
 } from "#hooks";
 
 import { BaselineAssesmentModal, RequireDataAgreement } from "#modals";
 
-import { Modal, VideoPlayer } from "@USupport-components-library/src";
 import { userSvc } from "@USupport-components-library/services";
 import { getConsultationEndDate } from "@USupport-components-library/utils";
 import "./dashboard.scss";
@@ -48,7 +50,13 @@ import "./dashboard.scss";
  */
 export const Dashboard = () => {
   const { t, i18n } = useTranslation("pages", { keyPrefix: "dashboard-page" });
+  const { t: tutorialT } = useTranslation("blocks", {
+    keyPrefix: "tutorial-video",
+  });
+  const isUserGuidesActive = useGetIsUserGuidesActive();
   const navigate = useNavigate();
+  const { state } = useLocation();
+  const isReplayRequested = state?.replayIntroGuide === true;
   const isLoggedIn = useIsLoggedIn();
   const userId = userSvc.getUserID();
   const isTmpUser = userId === "tmp-user";
@@ -72,18 +80,38 @@ export const Dashboard = () => {
   //   : "";
 
   const queryClient = useQueryClient();
-  const { initialGuideVideo, closeInitialGuide } = useInitialGuide({
+  const dashboardRef = useRef(null);
+  const consultationsQuery = useGetAllConsultations(shouldEnableQueries);
+  const { initialGuide, closeInitialGuide } = useInitialGuide({
     isAuthenticated,
     isTmpUser,
     userId,
     language: i18n.language,
     clientData,
+    isDashboardReady: !shouldEnableQueries || !consultationsQuery.isLoading,
+    replayIntroGuide: state?.replayIntroGuide,
   });
 
-  const consultationPrice = useRef();
+  const canReplayGuide =
+    isAuthenticated &&
+    isUserGuidesActive &&
+    !isTmpUser &&
+    clientData?.hasCompletedRegistration === true;
+  const replayPlatformGuide = () => {
+    navigate("/dashboard", { state: { replayIntroGuide: true } });
+  };
 
-  // Get the consultations data only if the user is authenticated and NOT temporary
-  const consultationsQuery = useGetAllConsultations(shouldEnableQueries);
+  const handleCloseGuide = () => {
+    closeInitialGuide();
+    if (isReplayRequested) {
+      navigate("/dashboard", {
+        replace: true,
+        state: { ...state, replayIntroGuide: false },
+      });
+    }
+  };
+
+  const consultationPrice = useRef();
 
   const upcomingConsultations = useMemo(() => {
     const currentDateTs = new Date().getTime();
@@ -290,12 +318,6 @@ export const Dashboard = () => {
   };
   // Show authentication backdrop when user is not authenticated (and not loading)
   const showAuthBackdrop = !isAuthenticated && !isAuthLoading;
-  const initialGuideTitle =
-    initialGuideVideo &&
-    i18n.t("blocks:tutorial-video.getting-started-tour", {
-      lng: initialGuideVideo.language,
-    });
-
   return (
     <Page
       classes="page__dashboard"
@@ -305,22 +327,29 @@ export const Dashboard = () => {
       showGoBackArrow={false}
       showAuthenticationBackdrop={showAuthBackdrop}
     >
-      {initialGuideVideo && (
-        <Modal
-          isOpen
-          closeModal={closeInitialGuide}
-          heading={initialGuideTitle}
-          ctaLabel={i18n.t("blocks:tutorial-video.close")}
-          ctaHandleClick={closeInitialGuide}
-        >
-          <VideoPlayer
-            key={initialGuideVideo.url}
-            url={initialGuideVideo.url}
-            title={initialGuideTitle}
-            hasCookies={false}
-            autoplay
-          />
-        </Modal>
+      {canReplayGuide && (
+        <div className="page__tutorial-sticky">
+          <button
+            type="button"
+            className="tutorial-video__trigger"
+            aria-label={tutorialT("getting-started-tour")}
+            onClick={replayPlatformGuide}
+          >
+            <span className="tutorial-video__question" aria-hidden="true">
+              ?
+            </span>
+            <span className="tutorial-video__label" aria-hidden="true">
+              <span>{tutorialT("getting-started-tour")}</span>
+            </span>
+          </button>
+        </div>
+      )}
+      {initialGuide && (
+        <DashboardIntroGuide
+          dashboardRef={dashboardRef}
+          guide={initialGuide}
+          onClose={handleCloseGuide}
+        />
       )}
       {IS_RO && (
         <BaselineAssesmentModal
@@ -329,7 +358,7 @@ export const Dashboard = () => {
           setOpen={setIsBaselineAssesmentModalOpen}
         />
       )}
-      <div className="page__dashboard__content">
+      <div className="page__dashboard__content" ref={dashboardRef}>
         {/* <DashboardHero handleOpenUserGuide={openUserGuide} /> */}
         {/* <MascotWelcomeHeader
           nextConsultation={

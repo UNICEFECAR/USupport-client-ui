@@ -1,10 +1,8 @@
 import React, { useCallback, useMemo, useEffect, useState } from "react";
-import { useQueryClient } from "@tanstack/react-query";
 import { useCustomNavigate as useNavigate, useGetIsUserGuidesActive } from "#hooks";
 import { useTranslation } from "react-i18next";
 
 import {
-  TutorialVideo,
   Block,
   Grid,
   GridItem,
@@ -48,9 +46,8 @@ export const MyQA = ({
   onResetSearch,
   searchValue,
 }) => {
-  const queryClient = useQueryClient();
   const isUserGuidesActive = useGetIsUserGuidesActive();
-  const { t, i18n } = useTranslation("blocks", { keyPrefix: "my-qa" });
+  const { t } = useTranslation("blocks", { keyPrefix: "my-qa" });
   const navigate = useNavigate();
   const IS_RTL = localStorage.getItem("language") === "ar";
 
@@ -243,22 +240,16 @@ export const MyQA = ({
     <Block classes="my-qa">
       <div>
         <div className="my-qa__header">
-          <div
-            className="page__header__text-container__go-back"
-            onClick={() => navigate(-1)}
-          >
-            <Icon name="arrow-chevron-back" size="md" color="#20809E" />
-            <p>{t("go_back")}</p>
+          <div className="my-qa__header__lead">
+            <div
+              className="page__header__text-container__go-back"
+              onClick={() => navigate(-1)}
+            >
+              <Icon name="arrow-chevron-back" size="md" color="#20809E" />
+              <p>{t("go_back")}</p>
+            </div>
           </div>
-          {isUserGuidesActive ? (
-            <TutorialVideo
-              isEnabled={isUserGuidesActive}
-              queryClient={queryClient}
-              i18n={i18n}
-              tutorialKey="ask-anonymously"
-              language={i18n.language}
-            />
-          ) : (
+          {!isUserGuidesActive && (
             <NewButton
               size="lg"
               label={t("how_it_works")}

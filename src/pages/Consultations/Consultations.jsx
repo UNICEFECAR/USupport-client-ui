@@ -4,7 +4,6 @@ import { Navigate, useSearchParams } from "react-router-dom";
 import { useQueryClient } from "@tanstack/react-query";
 import { toast } from "react-toastify";
 
-import { TutorialVideo } from "@USupport-components-library/src";
 import {
   ONE_HOUR,
   getConsultationEndDate,
@@ -50,7 +49,7 @@ export const Consultations = () => {
   const queryClient = useQueryClient();
   const isUserGuidesActive = useGetIsUserGuidesActive();
   const navigate = useNavigate();
-  const { t, i18n } = useTranslation("pages", { keyPrefix: "consultations-page" });
+  const { t } = useTranslation("pages", { keyPrefix: "consultations-page" });
   const [searchParams, setSearchParams] = useSearchParams();
 
   const { isTmpUser } = useContext(RootContext);
@@ -246,17 +245,11 @@ export const Consultations = () => {
 
   return (
     <Page
-      goBackContent={isUserGuidesActive && tutorialKey && !consultationsQuery.isLoading && !consultationsQuery.isError && (
-        <div className="page__consultations__tutorials">
-          <TutorialVideo
-            isEnabled={isUserGuidesActive}
-            queryClient={queryClient}
-            i18n={i18n}
-            tutorialKey={tutorialKey}
-            language={i18n.language}
-          />
-        </div>
-      )}
+      tutorialKey={
+        !consultationsQuery.isLoading && !consultationsQuery.isError
+          ? tutorialKey
+          : undefined
+      }
       heading={t("header")}
       classes="page__consultations"
       // headingButton={

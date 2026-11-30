@@ -28,9 +28,10 @@
 
   &__help-row {
     display: flex;
-    justify-content: space-between;
+    justify-content: flex-start;
     align-items: center;
-    gap: $spacing_1_6;
+    gap: $spacing_0_8;
+    width: 100%;
 
     .page__header__text-container__go-back {
       flex-shrink: 0;
@@ -39,11 +40,6 @@
       p {
         margin: 0;
       }
-    }
-
-    .tutorial-video__trigger {
-      min-width: 0;
-      margin-inline-start: auto;
     }
   }
 

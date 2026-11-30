@@ -3,6 +3,11 @@
 .join-consultation {
   align-items: center;
 
+  &__heading {
+    justify-content: center;
+    width: 100%;
+  }
+
   &--preview {
     .backdrop__children,
     .base-modal__body {

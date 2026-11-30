@@ -194,7 +194,11 @@ export const VideoInformation = () => {
   const isLoading = isLoadingVideoContentEngagements || isFetchingVideoData;
 
   return (
-    <Page classes="page__video-information" showGoBackArrow={true}>
+    <Page
+      classes="page__video-information"
+      showGoBackArrow={true}
+      tutorialKey="information-portal"
+    >
       {!isLoading && videoData ? (
         <VideoView
           videoData={{

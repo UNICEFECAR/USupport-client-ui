@@ -21,6 +21,15 @@
     align-items: center;
     padding-bottom: $spacing_2_4;
     gap: $spacing_1_6;
+    width: 100%;
+
+    &__lead {
+      display: flex;
+      align-items: center;
+      gap: $spacing_0_8;
+      flex: 1;
+      min-width: 0;
+    }
 
     .page__header__text-container__go-back {
       flex-shrink: 0;
@@ -29,10 +38,6 @@
       p {
         margin: 0;
       }
-    }
-
-    .tutorial-video__trigger {
-      min-width: 0;
     }
 
     &__button {
@@ -56,7 +61,7 @@
 
     &__search-container {
       &__tabs {
-        display: flex;
+        min-width: 0;
       }
 
       &__dropdown {

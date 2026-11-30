@@ -1,5 +1,4 @@
 import React, { useState, useEffect, useContext } from "react";
-import { useQueryClient } from "@tanstack/react-query";
 import { useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
@@ -15,7 +14,6 @@ import {
 import { useDebounce, useCustomNavigate as useNavigate, useGetIsUserGuidesActive } from "#hooks";
 
 import {
-  TutorialVideo,
   Grid,
   GridItem,
   Block,
@@ -38,9 +36,8 @@ import "./information-portal.scss";
  * @returns {JSX.Element}
  */
 export const InformationPortal = () => {
-  const queryClient = useQueryClient();
   const isUserGuidesActive = useGetIsUserGuidesActive();
-  const { t, i18n } = useTranslation("pages", {
+  const { t } = useTranslation("pages", {
     keyPrefix: "information-portal",
   });
   const { width } = useWindowDimensions();
@@ -108,7 +105,11 @@ export const InformationPortal = () => {
     contentTabs.find((tab) => tab.isSelected)?.value || "articles";
 
   return (
-    <Page showGoBackArrow={false} darkBackground={true}>
+    <Page
+      showGoBackArrow={false}
+      darkBackground={true}
+      tutorialKey="information-portal"
+    >
       <InformationPortalHero
         showSearch={true}
         searchValue={searchValue}
@@ -126,13 +127,6 @@ export const InformationPortal = () => {
               <Icon name="arrow-chevron-back" size="md" color="#20809E" />
               <p>{t("go_back")}</p>
             </div>
-            <TutorialVideo
-              isEnabled={isUserGuidesActive}
-              queryClient={queryClient}
-              i18n={i18n}
-              tutorialKey="information-portal"
-              language={i18n.language}
-            />
           </div>
           {contentTabs.length > 1 && (
             <Grid classes="page__information-portal__tabs-container">

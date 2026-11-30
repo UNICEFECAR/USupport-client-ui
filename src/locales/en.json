@@ -1,25 +1,67 @@
 {
   "blocks": {
+    "dashboard-intro-guide": {
+      "intro_without_video": "Take a quick tour to see what you can do on your dashboard.",
+      "welcome": "Welcome to uSupport",
+      "start": "Start tour",
+      "back": "Back",
+      "next": "Next",
+      "progress": "Step {{current}} of {{total}}",
+      "mood": {
+        "title": "Check in with yourself",
+        "text": "Choose the face that fits how you feel. Open History to see how your mood changes over time."
+      },
+      "consultation": {
+        "title": "Talk to a specialist",
+        "text": "Choose Schedule a consultation to find a specialist and pick a time."
+      },
+      "resources": {
+        "title": "Explore the Information portal",
+        "text": "Find articles and other self-help resources in the Information portal."
+      },
+      "my_qa": {
+        "title": "Ask a question privately",
+        "text": "Open My Q&A to ask a question anonymously and see your answers."
+      },
+      "sos": {
+        "title": "Help when you need it most",
+        "text": "Open the SOS Center for urgent support contacts and resources."
+      },
+      "profile": {
+        "title": "Your space, your settings",
+        "text": "Open the profile menu to find your settings, and change the language. Look for question-mark buttons throughout uSupport for short video guides."
+      },
+      "watch_step_video": "Watch this tip",
+      "finish_tour": "Finish tour",
+      "finished": "You’re all set!",
+      "finished_text": "Look for the question-mark buttons on each page for short video guides.",
+      "start_using": "Start using uSupport",
+      "watch_welcome_video": "Watch the welcome video"
+    },
     "tutorial-video": {
-      "getting-started-tour": "Getting started with uSupport",
-      "information-portal": "How to use the information portal",
-      "ask-anonymously": "How to ask anonymously",
-      "label": "How it works",
+      "wellbeing": "Your wellbeing",
+      "cover": "Small steps. Better days.",
+      "done": "Done",
+      "play": "Play tutorial",
+      "getting-started-tour": "See how to find your way around",
+      "information-portal": "See how to find something for you",
+      "ask-anonymously": "See how to ask and stay private",
+      "label": "See how this works",
       "close": "Close",
-      "mood-tracker": "How to track your mood",
-      "mood-history": "How to read your mood history",
-      "find-a-specialist": "How to find a specialist",
-      "book-a-time": "How to book a time",
-      "change-or-cancel": "How to change or cancel",
-      "past-sessions": "How to see past sessions",
-      "join-a-session": "How to join a session",
-      "during-the-call": "How to use the call controls",
-      "leave-and-rate": "How to rate your session",
-      "edit-your-profile": "How to edit your profile",
-      "notifications": "How to set up notifications",
-      "display-and-language": "How to change display and language",
-      "sos-center": "How to get urgent help",
-      "contact-us": "How to report a problem"
+      "mood-tracker": "See how to check in with yourself",
+      "mood-history": "See how to look back on your moods",
+      "find-a-specialist": "See how to find someone who gets you",
+      "book-a-time": "See how to pick a time that suits you",
+      "change-or-cancel": "See how to change or cancel",
+      "past-sessions": "See how to look back on your sessions",
+      "join-a-session": "See how to join your session",
+      "during-the-call": "See how to use the call",
+      "leave-and-rate": "See how to tell us how it felt",
+      "edit-your-profile": "See how to make this feel like you",
+      "notifications": "See how to hear from us, your way",
+      "display-and-language": "See how to make it comfortable",
+      "sos-center": "See how to get help right here",
+      "contact-us": "See how to tell us what happened"
     },
     "app-update-modal": {
       "heading": "A new version is available",
@@ -28,6 +70,7 @@
       "later": "Later"
     },
     "page": {
+      "replay_intro_guide": "Platform guide",
       "page_1": "Home",
       "page_2": "Consultations",
       "page_3": "Information portal",
@@ -872,6 +915,7 @@
       "language": "Language",
       "all_languages": "All languages",
       "date_answered": "on {{date}}",
+      "heading": "My Q&A",
       "go_back": "Go back",
       "how_it_works": "See how it works"
     },

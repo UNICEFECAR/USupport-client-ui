@@ -45,6 +45,7 @@ export const UserProfile = () => {
       classes="page__user-profile"
       heading={t("heading")}
       subheading={t("subheading")}
+      tutorialKey="edit-your-profile"
       headingButton={
         <ButtonWithIcon
           label={t("button_label")}
