@@ -158,8 +158,10 @@
     align-items: center;
     justify-content: center;
     gap: 0.6rem;
-    width: fit-content;
-    max-width: 100%;
+    width: max-content;
+    max-width: none;
+    flex-shrink: 0;
+    white-space: nowrap;
     min-height: 4.4rem;
     margin: 0.6rem 0 0;
     padding: 0.4rem;
@@ -321,6 +323,15 @@
     inset-block-start: 0.8rem;
     inset-inline-end: 0.8rem;
   }
+}
+
+.dashboard-intro-guide-fireworks {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: $z_index_modal + 1;
 }
 
 @keyframes dashboard-intro-guide-spotlight {
