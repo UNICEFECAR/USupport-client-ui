@@ -24,6 +24,8 @@ import { LeaveConsultation } from "#modals";
 import { RootContext } from "#routes";
 import {
   useConsultationSocket,
+  usePeerJoinSound,
+  useMarkChatRead,
   useSendMessage,
   useGetSecurityCheckAnswersByConsultationId,
   useLeaveConsultation,
@@ -113,6 +115,7 @@ export const JitsiRoom = () => {
     currentSession: [],
     previousSessions: [],
   });
+  const [peerHasRead, setPeerHasRead] = useState(false);
 
   useSessionEndReminder(
     consultation.timestamp,
@@ -145,13 +148,22 @@ export const JitsiRoom = () => {
     setInterfaceData(interfacesCopy);
   };
 
+  const handleMessagesRead = (payload) => {
+    if (payload?.hasRead) {
+      setPeerHasRead(true);
+    }
+  };
+
   const { socketRef, connectionStatus, callQuality, isPeerPresent } =
     useConsultationSocket({
       isProviderTyping: interfaces.isProviderTyping,
       chatId: consultation.chatId,
       setInterfaceData,
       receiveMessage,
+      onMessagesRead: handleMessagesRead,
     });
+
+  usePeerJoinSound(isPeerPresent);
 
   useEffect(() => {
     interfacesRef.current = interfaces;
@@ -324,6 +336,9 @@ export const JitsiRoom = () => {
   const handleSendMessage = (content, type = "text") => {
     if (interfaces.hasUnreadMessages) {
       setInterfaceData({ ...interfaces, hasUnreadMessages: false });
+    }
+    if (type === "text") {
+      setPeerHasRead(false);
     }
     const message = {
       content,
@@ -656,6 +671,8 @@ export const JitsiRoom = () => {
               setInterfaceData({ ...interfaces, hasUnreadMessages: value });
             }}
             backdropMessagesContainerRef={backdropMessagesContainerRef}
+            peerHasRead={peerHasRead}
+            setPeerHasRead={setPeerHasRead}
           />
         </div>
       )}
@@ -691,16 +708,53 @@ export const Chat = ({
   hasUnreadMessages,
   setHasUnreadMessages,
   backdropMessagesContainerRef,
+  peerHasRead,
+  setPeerHasRead,
 }) => {
   const country = localStorage.getItem("country");
   const language = localStorage.getItem("language");
   const { width } = useWindowDimensions();
+  const markChatReadMutation = useMarkChatRead();
 
   const [areMessagesHidden, setAreMessagesHidden] = useState(true);
   const [showOptions, setShowOptions] = useState(false);
   const [showAllMessages, setShowAllMessages] = useState(false);
   const [areSystemMessagesShown, setAreSystemMessagesShown] = useState(true);
   const [search, setSearch] = useState("");
+
+  const latestIncomingTime = getLatestIncomingMessageTime(
+    messages.currentSession,
+    clientId
+  );
+
+  useEffect(() => {
+    const isChatOpen = isChatShownOnTablet || isChatShownOnMobile;
+    if (!isChatOpen || !latestIncomingTime) return;
+
+    const timeout = setTimeout(() => {
+      markChatReadMutation.mutate(
+        { chatId: consultation.chatId },
+        {
+          onSuccess: () => {
+            socketRef.current?.emit("messages read", {
+              language,
+              country,
+              chatId: consultation.chatId,
+              to: "provider",
+              readerType: "client",
+            });
+          },
+        }
+      );
+    }, 400);
+
+    return () => clearTimeout(timeout);
+  }, [
+    isChatShownOnTablet,
+    isChatShownOnMobile,
+    latestIncomingTime,
+    consultation.chatId,
+  ]);
 
   // Handle message visibility
   useEffect(() => {
@@ -803,8 +857,22 @@ export const Chat = ({
       handleTextareaFocus={handleTextareaFocus}
       theme={theme}
       t={t}
+      peerHasRead={peerHasRead}
+      setPeerHasRead={setPeerHasRead}
     />
   );
+};
+
+const getLatestIncomingMessageTime = (sessionMessages, localSenderId) => {
+  let latest = null;
+  for (const message of sessionMessages || []) {
+    if (!message || message.type === "system" || message.status) continue;
+    if (message.senderId === localSenderId) continue;
+    if (latest == null || Number(message.time) > Number(latest)) {
+      latest = message.time;
+    }
+  }
+  return latest;
 };
 
 const useSessionEndReminder = (timestamp, durationMinutes, t) => {

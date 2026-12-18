@@ -35,6 +35,7 @@ export const ConfirmConsultation = ({ isOpen, onClose, consultation }) => {
     keyPrefix: "confirm-consultation",
   });
   const { theme } = useContext(ThemeContext);
+  const isArmenia = localStorage.getItem("country")?.toUpperCase() === "AM";
 
   const handleContinue = () => {
     onClose();
@@ -173,6 +174,11 @@ export const ConfirmConsultation = ({ isOpen, onClose, consultation }) => {
           <p className="text confirm-consultation__info-text">
             {t("reminderText")}
           </p>
+          {isArmenia && (
+            <p className="text confirm-consultation__info-text">
+              {t("waitPolicyText")}
+            </p>
+          )}
         </div>
       </div>
     </Backdrop>

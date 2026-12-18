@@ -34,6 +34,18 @@ const MessageStatus = ({ status, onRetry, t }) =>
     </div>
   );
 
+const getLastOutgoingMessageTime = (sessionMessages, localSenderId) => {
+  let last = null;
+  for (const message of sessionMessages || []) {
+    if (!message || message.type === "system" || message.status) continue;
+    if (message.senderId !== localSenderId) continue;
+    if (last == null || Number(message.time) > Number(last)) {
+      last = message.time;
+    }
+  }
+  return last;
+};
+
 export const MessageList = ({
   messages,
   setMessages,
@@ -62,6 +74,8 @@ export const MessageList = ({
   handleTextareaFocus,
   theme,
   t,
+  peerHasRead,
+  setPeerHasRead,
 }) => {
   const messagesContainerRef = useRef();
   const [showMessages, setShowMessages] = useState(false);
@@ -143,6 +157,7 @@ export const MessageList = ({
 
   const onGetChatDataSuccess = (data) => {
     // setIsProviderInSession(checkHasProviderJoined(data.messages));
+    setPeerHasRead(!!data.providerHasRead);
     setMessages((prev) => {
       // Keep messages sent from this tab that are not saved yet (still sending or failed)
       const savedTimes = new Set(data.messages.map((message) => message.time));
@@ -189,6 +204,11 @@ export const MessageList = ({
     }
   }, [allChatHistoryQuery.data, chatDataQuery.data]);
 
+  const lastOutgoingTime = getLastOutgoingMessageTime(
+    messages.currentSession,
+    clientId,
+  );
+
   const renderAllMessages = useCallback(() => {
     if (chatDataQuery.isLoading) return <Loading size="lg" />;
 
@@ -234,13 +254,20 @@ export const MessageList = ({
                 date={new Date(Number(message.time))}
                 showDate={shouldShowDate}
               />
-              {message.status && (
+              {message.status ? (
                 <MessageStatus
                   status={message.status}
                   onRetry={() => retryMessage(message)}
                   t={t}
                 />
-              )}
+              ) : peerHasRead && lastOutgoingTime === message.time ? (
+                <div
+                  className="message-status message-status--seen"
+                  role="status"
+                >
+                  <p className="small-text">{t("message_seen")}</p>
+                </div>
+              ) : null}
             </React.Fragment>
           );
         } else {
@@ -268,6 +295,10 @@ export const MessageList = ({
     debouncedSearch,
     showAllMessages,
     isProviderTyping,
+    peerHasRead,
+    lastOutgoingTime,
+    t,
+    retryMessage,
   ]);
 
   return (

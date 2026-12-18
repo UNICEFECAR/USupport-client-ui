@@ -49,6 +49,7 @@ export const Notifications = ({
 }) => {
   const navigate = useNavigate();
   const { t } = useTranslation("blocks", { keyPrefix: "notifications" });
+  const isArmenia = localStorage.getItem("country")?.toUpperCase() === "AM";
   const addCountryEventMutation = useAddCountryEvent();
 
   const queryClient = useQueryClient();
@@ -165,14 +166,19 @@ export const Notifications = ({
             isRead={notification.isRead}
             title="uSupport"
             text={
-              <Trans components={[<b></b>]}>
-                {t(notification.type, {
-                  providerName,
-                  date,
-                  startHour,
-                  endHour,
-                })}
-              </Trans>
+              <>
+                <Trans components={[<b></b>]}>
+                  {t(notification.type, {
+                    providerName,
+                    date,
+                    startHour,
+                    endHour,
+                  })}
+                </Trans>
+                {isArmenia
+                  ? ` ${t("consultation_booking_wait_policy")}`
+                  : null}
+              </>
             }
             handleClick={() =>
               handleNotificationClick(notification.notificationId)

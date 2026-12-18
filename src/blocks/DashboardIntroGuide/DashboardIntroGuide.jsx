@@ -12,6 +12,7 @@ import {
   NewButton,
   TutorialVideoModal,
 } from "@USupport-components-library/src";
+import { GuideFireworks } from "./GuideFireworks";
 
 import "./dashboard-intro-guide.scss";
 
@@ -343,37 +344,40 @@ export const DashboardIntroGuide = ({ dashboardRef, guide, onClose }) => {
 
   const title = t(isWelcome ? "welcome" : "finished");
   return (
-    <Modal
-      isOpen
-      classes="dashboard-intro-guide-welcome"
-      contentLabel={title}
-      hasCloseIcon={false}
-      headingComponent={
-        <div className="dashboard-intro-guide-welcome__heading">
-          <GuideCloseButton label={tutorialText("close")} onClick={onClose} />
-          <img
-            className="dashboard-intro-guide-welcome__mascot"
-            src={isWelcome ? mascotHappyPurpleFull : mascotHappyOrange}
-            alt=""
+    <>
+      {isWelcome && <GuideFireworks />}
+      <Modal
+        isOpen
+        classes="dashboard-intro-guide-welcome"
+        contentLabel={title}
+        hasCloseIcon={false}
+        headingComponent={
+          <div className="dashboard-intro-guide-welcome__heading">
+            <GuideCloseButton label={tutorialText("close")} onClick={onClose} />
+            <img
+              className="dashboard-intro-guide-welcome__mascot"
+              src={isWelcome ? mascotHappyPurpleFull : mascotHappyOrange}
+              alt=""
+            />
+            <h4>{title}</h4>
+          </div>
+        }
+        closeModal={onClose}
+      >
+        <p className="dashboard-intro-guide-welcome__text">
+          {t(isWelcome ? "intro_without_video" : "finished_text")}
+        </p>
+        <div className="dashboard-intro-guide-welcome__actions">
+          <NewButton
+            label={t(isWelcome ? "start" : "start_using")}
+            size="sm"
+            onClick={isWelcome ? startTour : onClose}
           />
-          <h4>{title}</h4>
         </div>
-      }
-      closeModal={onClose}
-    >
-      <p className="dashboard-intro-guide-welcome__text">
-        {t(isWelcome ? "intro_without_video" : "finished_text")}
-      </p>
-      <div className="dashboard-intro-guide-welcome__actions">
-        <NewButton
-          label={t(isWelcome ? "start" : "start_using")}
-          size="sm"
-          onClick={isWelcome ? startTour : onClose}
-        />
-      </div>
-      {guide.url && (
-        <GuideVideoButton label={t("watch_welcome_video")} onClick={openWelcomeVideo} />
-      )}
-    </Modal>
+        {guide.url && (
+          <GuideVideoButton label={t("watch_welcome_video")} onClick={openWelcomeVideo} />
+        )}
+      </Modal>
+    </>
   );
 };

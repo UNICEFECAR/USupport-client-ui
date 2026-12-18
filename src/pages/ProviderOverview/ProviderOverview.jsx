@@ -69,6 +69,7 @@ export const ProviderOverview = () => {
 
   // Open modals
   const openScheduleBackdrop = () => {
+    if (!clientData) return;
     if (!clientData.dataProcessing) {
       openRequireDataAgreement();
     } else {
@@ -80,13 +81,19 @@ export const ProviderOverview = () => {
   };
   const openConfirmConsultationBackdrop = () => setIsConfirmBackdropOpen(true);
   const openRequireDataAgreement = () => setIsRequireDataAgreementOpen(true);
+  const hasOpenedScheduleFromUrl = useRef(false);
 
   React.useEffect(() => {
     const params = new URLSearchParams(window.location.search);
-    if (params.get("openSchedule") === "true") {
+    if (
+      params.get("openSchedule") === "true" &&
+      clientData &&
+      !hasOpenedScheduleFromUrl.current
+    ) {
+      hasOpenedScheduleFromUrl.current = true;
       openScheduleBackdrop();
     }
-  }, []);
+  }, [clientData]);
 
   // Close modals
   const closeConfirmConsultationBackdrop = () =>
