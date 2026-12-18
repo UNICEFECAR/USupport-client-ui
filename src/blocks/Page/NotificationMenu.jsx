@@ -199,6 +199,10 @@ export const NotificationMenu = ({ closePanel }) => {
       newEndHour,
       minutes: notification.content?.minToConsultation,
     };
+    const isArmenia =
+      localStorage.getItem("country")?.toUpperCase() === "AM";
+    const showWaitPolicy =
+      isArmenia && notification.type === "consultation_booking";
     return (
       <Notification
         t={t}
@@ -206,9 +210,14 @@ export const NotificationMenu = ({ closePanel }) => {
         isRead={notification.isRead}
         title="uSupport"
         text={
-          <Trans components={[<b></b>]}>
-            {t(`notifications_${notification.type}`, typeData)}
-          </Trans>
+          <>
+            <Trans components={[<b></b>]}>
+              {t(`notifications_${notification.type}`, typeData)}
+            </Trans>
+            {showWaitPolicy
+              ? ` ${t("notifications_consultation_booking_wait_policy")}`
+              : null}
+          </>
         }
         handleClick={() => handleClick(notification.notificationId)}
       />

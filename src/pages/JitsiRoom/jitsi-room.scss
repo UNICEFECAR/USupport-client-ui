@@ -44,6 +44,11 @@
 }
 
 // The bubble of a message that is not saved yet is dimmed
-.message-sent:has(+ .message-status) {
+.message-sent:has(+ .message-status:not(.message-status--seen)) {
   opacity: 0.6;
+}
+
+// Keep the Seen label close to the bubble it belongs to
+.message.message-sent:has(+ .message-status--seen) {
+  margin-bottom: $spacing_0_4;
 }

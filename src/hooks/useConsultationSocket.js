@@ -49,10 +49,13 @@ export const useConsultationSocket = ({
   receiveMessage,
   isProviderTyping,
   setInterfaceData,
+  onMessagesRead,
 }) => {
   const language = localStorage.getItem("language");
   const country = localStorage.getItem("country");
   const queryClient = useQueryClient();
+  const onMessagesReadRef = useRef(onMessagesRead);
+  onMessagesReadRef.current = onMessagesRead;
 
   // "online" | "reconnecting" | "restored"
   const [ownStatus, setOwnStatus] = useState("online");
@@ -221,6 +224,10 @@ export const useConsultationSocket = ({
     if (!navigator.onLine) showReconnectingNotice();
 
     socketRef.current.on("receive message", receiveMessage);
+
+    socketRef.current.on("messages read", (payload) => {
+      onMessagesReadRef.current?.(payload);
+    });
 
     socketRef.current.on("typing", (type) => {
       const isTyping = !isProviderTyping && type === "typing";

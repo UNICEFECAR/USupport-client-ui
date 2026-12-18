@@ -215,7 +215,7 @@ export const ConsultationsDashboard = ({
             </div>
           </div>
         </Box>
-      {/* <div className="consultations-dashboard__heading">
+        {/* <div className="consultations-dashboard__heading">
         <h4>{t("heading")}</h4>
         {width < 768 ? (
           <p className="small-text view-all-button" onClick={handleViewAll}>
